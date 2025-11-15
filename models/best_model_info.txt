@@ -1,0 +1,6 @@
+Mejor Modelo: XGBoost
+ROC AUC: 0.9625
+Accuracy: 0.9118
+Precision: 0.9268
+Recall: 0.9048
+F1-Score: 0.9157

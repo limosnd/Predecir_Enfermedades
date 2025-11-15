@@ -1,0 +1,8 @@
+                precision    recall  f1-score   support
+
+Sin enfermedad       0.90      0.92      0.91       112
+Con enfermedad       0.93      0.90      0.92       126
+
+      accuracy                           0.91       238
+     macro avg       0.91      0.91      0.91       238
+  weighted avg       0.91      0.91      0.91       238

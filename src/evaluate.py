@@ -191,6 +191,8 @@ def plot_feature_importance(model, feature_names, model_name="Model",
         return
     
     importances = model.feature_importances_
+    # Ajustar top_n si es mayor que el número de características
+    top_n = min(top_n, len(importances))
     indices = np.argsort(importances)[::-1][:top_n]
     
     plt.figure(figsize=(10, 8))
