@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados y Evaluación - Predicción de Enfermedades Cardíacas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .best-model {
+            background-color: #d4edda;
+            font-weight: bold;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .comparison-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #27ae60;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        
+        .badge-success {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .badge-info {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .improvement {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Predicción de Enfermedades Cardíacas</h1>
+        <p class="subtitle">Resultados y Evaluación de Modelos de Machine Learning</p>
+        <p class="subtitle">Dataset: Cleveland Heart Disease (UCI) | Fecha: Noviembre 2025</p>
+
+        <h2>9. Resultados y Evaluación</h2>
+
+        <div class="highlight">
+            <h3>Pregunta de Investigación</h3>
+            <p><strong>¿Es posible predecir la presencia de enfermedad cardíaca en un paciente utilizando variables clínicas del dataset Cleveland mediante modelos de machine learning?</strong></p>
+            <p style="margin-top: 15px;">La respuesta es: <strong style="color: #27ae60;">SÍ</strong>. Los modelos entrenados demuestran una capacidad excelente para discriminar entre pacientes con y sin enfermedad cardíaca.</p>
+        </div>
+
+        <h3>9.1 Métricas de Rendimiento</h3>
+        
+        <p>Se evaluaron cuatro modelos diferentes en el conjunto de prueba (238 pacientes, 20% del dataset):</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Modelo</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-Score</th>
+                    <th>ROC AUC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Regresión Logística <span class="badge badge-info">Baseline</span></td>
+                    <td>82.77%</td>
+                    <td>83.46%</td>
+                    <td>84.13%</td>
+                    <td>83.79%</td>
+                    <td>90.44%</td>
+                </tr>
+                <tr>
+                    <td>Random Forest</td>
+                    <td>90.34%</td>
+                    <td>91.20%</td>
+                    <td>90.48%</td>
+                    <td>90.84%</td>
+                    <td>96.14%</td>
+                </tr>
+                <tr>
+                    <td>Gradient Boosting</td>
+                    <td>90.34%</td>
+                    <td>94.78%</td>
+                    <td>86.51%</td>
+                    <td>90.46%</td>
+                    <td>96.06%</td>
+                </tr>
+                <tr class="best-model">
+                    <td>XGBoost <span class="badge badge-success">MEJOR</span></td>
+                    <td>91.18%</td>
+                    <td>92.68%</td>
+                    <td>90.48%</td>
+                    <td>91.57%</td>
+                    <td>96.25%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Mejor Modelo: XGBoost</h3>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h4>Accuracy</h4>
+                <div class="metric-value">91.18%</div>
+            </div>
+            <div class="metric-card">
+                <h4>Precision</h4>
+                <div class="metric-value">92.68%</div>
+            </div>
+            <div class="metric-card">
+                <h4>Recall</h4>
+                <div class="metric-value">90.48%</div>
+            </div>
+            <div class="metric-card">
+                <h4>F1-Score</h4>
+                <div class="metric-value">91.57%</div>
+            </div>
+            <div class="metric-card">
+                <h4>ROC AUC</h4>
+                <div class="metric-value">96.25%</div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h4>Interpretación de las Métricas</h4>
+            <ul style="margin-top: 15px; margin-left: 20px;">
+                <li><strong>Accuracy (91.18%):</strong> El modelo clasifica correctamente al 91.18% de los pacientes.</li>
+                <li><strong>Precision (92.68%):</strong> Cuando el modelo predice enfermedad cardíaca, acierta en el 92.68% de los casos.</li>
+                <li><strong>Recall (90.48%):</strong> El modelo detecta el 90.48% de los pacientes que realmente tienen enfermedad cardíaca.</li>
+                <li><strong>F1-Score (91.57%):</strong> Balance óptimo entre precisión y recall.</li>
+                <li><strong>ROC AUC (96.25%):</strong> Excelente capacidad de discriminación entre clases.</li>
+            </ul>
+        </div>
+
+        <h3>Matriz de Confusión - XGBoost</h3>
+        
+        <table style="max-width: 500px; margin: 20px auto;">
+            <thead>
+                <tr>
+                    <th colspan="2" rowspan="2" style="background: #34495e;"></th>
+                    <th colspan="2" style="text-align: center; background: #34495e;">Predicción</th>
+                </tr>
+                <tr>
+                    <th style="background: #34495e;">Sin enfermedad</th>
+                    <th style="background: #34495e;">Con enfermedad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th rowspan="2" style="background: #34495e; color: white; writing-mode: vertical-rl; transform: rotate(180deg);">Real</th>
+                    <th style="background: #ecf0f1;">Sin enfermedad</th>
+                    <td style="background: #d4edda; text-align: center; font-weight: bold; font-size: 1.3em;">103</td>
+                    <td style="background: #f8d7da; text-align: center; font-weight: bold; font-size: 1.3em;">9</td>
+                </tr>
+                <tr>
+                    <th style="background: #ecf0f1;">Con enfermedad</th>
+                    <td style="background: #f8d7da; text-align: center; font-weight: bold; font-size: 1.3em;">12</td>
+                    <td style="background: #d4edda; text-align: center; font-weight: bold; font-size: 1.3em;">114</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ul style="margin-top: 20px; margin-left: 20px;">
+            <li><strong>Verdaderos Negativos (TN): 103</strong> - Pacientes sin enfermedad correctamente identificados</li>
+            <li><strong>Falsos Positivos (FP): 9</strong> - Pacientes sin enfermedad incorrectamente clasificados como enfermos</li>
+            <li><strong>Falsos Negativos (FN): 12</strong> - Pacientes con enfermedad incorrectamente clasificados como sanos</li>
+            <li><strong>Verdaderos Positivos (TP): 114</strong> - Pacientes con enfermedad correctamente identificados</li>
+        </ul>
+
+        <h3>9.2 Rendimiento Base vs Modelo Optimizado</h3>
+
+        <div class="comparison-section">
+            <h4>Comparación: Baseline vs Mejor Modelo</h4>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Baseline (Logistic Regression)</th>
+                        <th>Mejor Modelo (XGBoost)</th>
+                        <th>Mejora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Accuracy</td>
+                        <td>82.77%</td>
+                        <td>91.18%</td>
+                        <td><span class="improvement">+8.41%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Precision</td>
+                        <td>83.46%</td>
+                        <td>92.68%</td>
+                        <td><span class="improvement">+9.22%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Recall</td>
+                        <td>84.13%</td>
+                        <td>90.48%</td>
+                        <td><span class="improvement">+6.35%</span></td>
+                    </tr>
+                    <tr>
+                        <td>F1-Score</td>
+                        <td>83.79%</td>
+                        <td>91.57%</td>
+                        <td><span class="improvement">+7.78%</span></td>
+                    </tr>
+                    <tr>
+                        <td>ROC AUC</td>
+                        <td>90.44%</td>
+                        <td>96.25%</td>
+                        <td><span class="improvement">+5.81%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 25px;">
+                <h4>Factores clave de mejora:</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Ingeniería de características:</strong> Creación de age_group y variables de interacción</li>
+                    <li><strong>Balanceo de datos:</strong> Aplicación de SMOTE en el conjunto de entrenamiento</li>
+                    <li><strong>Optimización de hiperparámetros:</strong> GridSearchCV con validación cruzada 5-fold</li>
+                    <li><strong>Algoritmos avanzados:</strong> XGBoost supera significativamente a la regresión logística</li>
+                    <li><strong>Ensemble methods:</strong> Los modelos basados en árboles capturan mejor las relaciones no lineales</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Comparación de Modelos por Métrica</h3>
+
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <h4>ROC AUC Score (Métrica Principal)</h4>
+            <div style="margin: 15px 0;">
+                <div style="margin: 10px 0;">
+                    <strong>Regresión Logística:</strong> 
+                    <div style="background: #e74c3c; width: 90.44%; height: 30px; border-radius: 5px; display: inline-block; vertical-align: middle;"></div>
+                    <span style="margin-left: 10px;">90.44%</span>
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>Random Forest:</strong> 
+                    <div style="background: #3498db; width: 96.14%; height: 30px; border-radius: 5px; display: inline-block; vertical-align: middle;"></div>
+                    <span style="margin-left: 10px;">96.14%</span>
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>Gradient Boosting:</strong> 
+                    <div style="background: #9b59b6; width: 96.06%; height: 30px; border-radius: 5px; display: inline-block; vertical-align: middle;"></div>
+                    <span style="margin-left: 10px;">96.06%</span>
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>XGBoost:</strong> 
+                    <div style="background: #27ae60; width: 96.25%; height: 30px; border-radius: 5px; display: inline-block; vertical-align: middle;"></div>
+                    <span style="margin-left: 10px;">96.25% 🏆</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>9.3 Visualización de Resultados</h3>
+
+        <h4>Curvas ROC Comparativas</h4>
+        <div class="image-container">
+            <img src="../outputs/figures/roc_compare.png" alt="Comparación de Curvas ROC">
+            <p style="margin-top: 15px; color: #7f8c8d; font-style: italic;">
+                Las curvas ROC muestran la capacidad de cada modelo para discriminar entre pacientes con y sin enfermedad cardíaca. 
+                Todos los modelos superan ampliamente al clasificador aleatorio (línea diagonal), siendo XGBoost el que alcanza 
+                el mayor AUC (96.25%).
+            </p>
+        </div>
+
+        <h4>Matrices de Confusión por Modelo</h4>
+        <div class="image-grid">
+            <div class="image-container">
+                <h5>Regresión Logística (Baseline)</h5>
+                <img src="../outputs/figures/confusion_logistic_regression.png" alt="Matriz de Confusión - Logistic Regression">
+            </div>
+            <div class="image-container">
+                <h5>Random Forest</h5>
+                <img src="../outputs/figures/confusion_random_forest.png" alt="Matriz de Confusión - Random Forest">
+            </div>
+            <div class="image-container">
+                <h5>Gradient Boosting</h5>
+                <img src="../outputs/figures/confusion_gradient_boosting.png" alt="Matriz de Confusión - Gradient Boosting">
+            </div>
+            <div class="image-container">
+                <h5>XGBoost (Mejor Modelo)</h5>
+                <img src="../outputs/figures/confusion_xgboost.png" alt="Matriz de Confusión - XGBoost">
+            </div>
+        </div>
+
+        <h4>Curvas ROC Individuales</h4>
+        <div class="image-grid">
+            <div class="image-container">
+                <h5>Regresión Logística</h5>
+                <img src="../outputs/figures/roc_logistic_regression.png" alt="Curva ROC - Logistic Regression">
+            </div>
+            <div class="image-container">
+                <h5>Random Forest</h5>
+                <img src="../outputs/figures/roc_random_forest.png" alt="Curva ROC - Random Forest">
+            </div>
+            <div class="image-container">
+                <h5>Gradient Boosting</h5>
+                <img src="../outputs/figures/roc_gradient_boosting.png" alt="Curva ROC - Gradient Boosting">
+            </div>
+            <div class="image-container">
+                <h5>XGBoost</h5>
+                <img src="../outputs/figures/roc_xgboost.png" alt="Curva ROC - XGBoost">
+            </div>
+        </div>
+
+        <h4>Importancia de Características</h4>
+        <div class="image-grid">
+            <div class="image-container">
+                <h5>Random Forest - Feature Importance</h5>
+                <img src="../outputs/figures/feat_imp_random_forest.png" alt="Feature Importance - Random Forest">
+            </div>
+            <div class="image-container">
+                <h5>Gradient Boosting - Feature Importance</h5>
+                <img src="../outputs/figures/feat_imp_gradient_boosting.png" alt="Feature Importance - Gradient Boosting">
+            </div>
+            <div class="image-container">
+                <h5>XGBoost - Feature Importance</h5>
+                <img src="../outputs/figures/feat_imp_xgboost.png" alt="Feature Importance - XGBoost">
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h4>Variables Más Importantes (según XGBoost)</h4>
+            <p>Las características que más contribuyen a la predicción de enfermedad cardíaca son:</p>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>age_bp_interaction:</strong> Interacción entre edad y presión arterial</li>
+                <li><strong>age:</strong> Edad del paciente</li>
+                <li><strong>oldpeak:</strong> Depresión del segmento ST inducida por ejercicio</li>
+                <li><strong>ca:</strong> Número de vasos principales coloreados por fluoroscopia</li>
+                <li><strong>age_group:</strong> Categorización de edad en grupos</li>
+            </ol>
+            <p style="margin-top: 15px;">
+                Estas variables confirman la importancia de factores cardiovasculares establecidos en la literatura médica.
+            </p>
+        </div>
+
+        <div class="conclusion">
+            <h3 style="color: white; border: none; margin-top: 0;">Conclusiones Principales</h3>
+            <ul style="margin-left: 20px; margin-top: 15px; font-size: 1.05em;">
+                <li>Los modelos de machine learning pueden predecir con alta precisión (91.18%) la presencia de enfermedad cardíaca.</li>
+                <li>XGBoost demostró ser el mejor modelo con un ROC AUC de 96.25%, superando significativamente al baseline.</li>
+                <li>El modelo detecta correctamente al 90.48% de los pacientes con enfermedad cardíaca (recall).</li>
+                <li>La precisión del 92.68% minimiza los falsos positivos, reduciendo pruebas innecesarias.</li>
+                <li>La aplicación de SMOTE y optimización de hiperparámetros fue crucial para lograr estos resultados.</li>
+                <li>Las variables más predictivas coinciden con factores de riesgo cardiovascular conocidos.</li>
+            </ul>
+        </div>
+
+        <div class="highlight">
+            <h4>Implicaciones Clínicas</h4>
+            <p><strong>Este modelo puede ser utilizado como herramienta de apoyo para:</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Triage inicial:</strong> Identificar pacientes de alto riesgo que requieren evaluación urgente</li>
+                <li><strong>Optimización de recursos:</strong> Priorizar pruebas diagnósticas costosas en pacientes con mayor probabilidad</li>
+                <li><strong>Medicina preventiva:</strong> Intervención temprana en pacientes identificados como de riesgo</li>
+                <li><strong>Soporte a decisiones:</strong> Complementar el juicio clínico del profesional médico</li>
+            </ul>
+            <p style="margin-top: 15px; font-weight: bold; color: #e74c3c;">
+                IMPORTANTE: Este modelo NO debe reemplazar el diagnóstico médico profesional. Debe usarse únicamente 
+                como herramienta complementaria de apoyo a la decisión clínica.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Proyecto:</strong> Predicción de Enfermedades Cardíacas</p>
+            <p><strong>Dataset:</strong> Cleveland Heart Disease (UCI Machine Learning Repository)</p>
+            <p><strong>Registros:</strong> 1190 pacientes | <strong>Test Set:</strong> 238 pacientes (20%)</p>
+            <p><strong>Fecha:</strong> Noviembre 2025</p>
+            <p style="margin-top: 20px;">Laura Isabel Montero</p>
+        </div>
+    </div>
+</body>
+</html>
